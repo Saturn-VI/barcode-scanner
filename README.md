@@ -1,26 +1,10 @@
 # barcode-scanner
 
-Captures barcodes from a webcam (or an image file) and types the decoded value as simulated keyboard input (plus `Enter` by default) — built to feed into apps like [`lasarobotics/signin`](https://github.com/lasarobotics/signin).
-
-## Why `pyzbar` can feel iffy on webcams
-
-`pyzbar` works well on clean, high-contrast scans, but raw webcam frames often trip it up because of:
-
-1. **Glare & uneven lighting** on glossy ID cards
-2. **Soft focus / motion blur** or low camera resolution (many drivers default to 640×480)
-3. **Low contrast / shadows** across the barcode bars
-4. **Missing system library** (`libzbar0t64` / `libzbar0` on Linux)
-
-To fix this, `barcode-scanner`:
-
-- Requests **1280×720** with autofocus enabled and skips a few warmup frames for auto-exposure.
-- Runs a **multi-pass preprocessing pipeline** for `pyzbar` (raw → CLAHE local contrast → unsharp mask → Otsu threshold → adaptive threshold).
-- Includes **`zxing-cpp`** as an automatic fallback (`--backend auto`, default) or standalone backend (`--backend zxing`) — no `libzbar` system library required.
-- Debounces duplicate scans (`--cooldown 10.0`) so holding a card up doesn't trigger `signin`'s cooldown warning.
+Captures barcodes from a webcam (or an image file) and types the decoded value as simulated keyboard input (plus `Enter` by default).
 
 ## Requirements
 
-- Python **3.11+** (matches `lasarobotics/signin`)
+- Python **3.11+**
 - [`uv`](https://docs.astral.sh/uv/)
 - For `pyzbar` on Debian/Ubuntu:
   ```bash
