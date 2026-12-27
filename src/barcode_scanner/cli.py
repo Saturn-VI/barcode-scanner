@@ -87,8 +87,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--cooldown",
         type=float,
-        default=3.0,
-        help="Seconds before the same barcode can be typed again (default: 3.0).",
+        default=10.0,
+        help="Seconds before the same barcode can be typed again (default: 10.0).",
     )
     parser.add_argument(
         "--no-enter",

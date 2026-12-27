@@ -25,7 +25,7 @@ class KeyboardTyper:
         press_enter: bool = True,
         prefix: str = "",
         suffix: str = "",
-        cooldown_seconds: float = 3.0,
+        cooldown_seconds: float = 10.0,
         delay_before_type: float = 0.0,
         key_interval: float = 0.0,
         dry_run: bool = False,

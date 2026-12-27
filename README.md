@@ -16,7 +16,7 @@ To fix this, `barcode-scanner`:
 - Requests **1280×720** with autofocus enabled and skips a few warmup frames for auto-exposure.
 - Runs a **multi-pass preprocessing pipeline** for `pyzbar` (raw → CLAHE local contrast → unsharp mask → Otsu threshold → adaptive threshold).
 - Includes **`zxing-cpp`** as an automatic fallback (`--backend auto`, default) or standalone backend (`--backend zxing`) — no `libzbar` system library required.
-- Debounces duplicate scans (`--cooldown 3.0`) so holding a card up doesn't trigger `signin`'s cooldown warning.
+- Debounces duplicate scans (`--cooldown 10.0`) so holding a card up doesn't trigger `signin`'s cooldown warning.
 
 ## Requirements
 
@@ -63,7 +63,7 @@ uv run barcode-scanner --backend pyzbar --no-preprocess
 | `--backend` | `auto` | `auto` (`pyzbar` + fallback to `zxing-cpp`), `pyzbar`, or `zxing` |
 | `--once` | off | Decode one barcode, type it, and exit |
 | `--timeout S` | none | Timeout in seconds for `--once` |
-| `--cooldown S` | `3.0` | Minimum seconds before re-typing the same value |
+| `--cooldown S` | `10.0` | Minimum seconds before re-typing the same value |
 | `--no-enter` | off | Skip pressing Enter after typing |
 | `--delay S` | `0.0` | Wait before typing (handy for focusing the sign-in box) |
 | `--no-preview` | off | Headless mode (no OpenCV window) |

@@ -107,17 +107,20 @@ def test_typer_cooldown_and_enter() -> None:
         press_enter=True,
         prefix="",
         suffix="",
-        cooldown_seconds=3.0,
         controller=ctrl,
         enter_key="ENTER",
         clock=clock,
     )
 
+    assert typer.cooldown_seconds == 10.0
     assert typer.emit("123456") is True
     assert typer.emit("123456") is False  # suppressed within cooldown
     assert typer.emit("654321") is True  # different barcode is allowed immediately
 
-    clock.advance(3.1)
+    clock.advance(9.9)
+    assert typer.emit("123456") is False  # still within 10s cooldown
+
+    clock.advance(0.2)
     assert typer.emit("123456") is True  # cooldown expired
 
     assert ctrl.events == [
