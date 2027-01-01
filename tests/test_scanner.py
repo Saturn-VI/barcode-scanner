@@ -100,6 +100,18 @@ def test_decode_code128_pyzbar_directly() -> None:
     assert results[0].backend == "pyzbar"
 
 
+@pytest.mark.skipif(not _pyzbar_available(), reason="libzbar system library not installed")
+def test_pyzbar_default_symbols_exclude_pdf417() -> None:
+    from barcode_scanner.decoder import _parse_pyzbar_symbols
+
+    default_names = {sym.name for sym in _parse_pyzbar_symbols(None)}
+    assert "PDF417" not in default_names
+    assert "CODE128" in default_names
+
+    explicit_names = {sym.name for sym in _parse_pyzbar_symbols(["PDF417"])}
+    assert explicit_names == {"PDF417"}
+
+
 def test_typer_cooldown_and_enter() -> None:
     ctrl = _FakeController()
     clock = _FakeClock(10.0)

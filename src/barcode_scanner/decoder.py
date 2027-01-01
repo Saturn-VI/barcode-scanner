@@ -77,10 +77,19 @@ def _import_pyzbar():
     return pyzbar
 
 
+_DEFAULT_EXCLUDED_ZBAR_SYMBOLS = frozenset({"NONE", "PARTIAL", "PDF417"})
+
+
 def _parse_pyzbar_symbols(symbols: Iterable[str] | None):
-    if not symbols:
-        return None
     pyzbar = _import_pyzbar()
+    if not symbols:
+        # Exclude PDF417 by default to avoid zbar's noisy pdf417.c:89 assertion
+        # warnings on Windows when background patterns mimic a PDF417 start marker.
+        return [
+            sym
+            for sym in pyzbar.ZBarSymbol
+            if sym.name not in _DEFAULT_EXCLUDED_ZBAR_SYMBOLS
+        ]
     resolved = []
     for name in symbols:
         key = name.upper().replace("-", "")
